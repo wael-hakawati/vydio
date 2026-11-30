@@ -1,0 +1,162 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Page;
+use Illuminate\Database\Seeder;
+
+class PageSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $pages = [
+            [
+                'slug' => 'privacy-policy',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => false,
+                'title_en' => 'Privacy Policy',
+                'title_ar' => 'سياسة الخصوصية',
+                'meta_title_en' => 'Privacy Policy — Vydio',
+                'meta_title_ar' => 'سياسة الخصوصية — فيدو (Vydio)',
+                'meta_description_en' => 'Learn how Vydio handles submitted URLs, hashed telemetry logs, cookies, and your privacy rights.',
+                'meta_description_ar' => 'تعرف على كيفية تعامل منصة فيدو مع الروابط المرسلة وسجلات الأمان وملفات تعريف الارتباط وحقوق الخصوصية.',
+                'content_en' => "## 1. Overview\nVydio is committed to protecting user privacy. We process video URLs strictly to validate links, verify platform permissions, and return authorized metadata.\n\n## 2. Data We Collect\n- **Submitted URLs**: Normalized URLs and status codes are logged for abuse prevention, rate limiting, and aggregate analytics.\n- **Hashed IP Addresses**: We store one-way cryptographic hashes of IP addresses rather than raw IP logs for throttling and security.\n- **No Media Storage**: Vydio does not permanently store video or audio files on its servers.\n\n## 3. Cookies & Advertising\nEssential session cookies are used for security (CSRF protection) and administrator authentication. Advertising scripts are disabled by default and are only loaded if explicitly enabled by the site operator in compliance with publisher policies.\n\n## 4. Contact\nFor privacy inquiries or data removal requests, please visit our Contact Us page.",
+                'content_ar' => "## 1. نظرة عامة\nتلتزم منصة فيدو (Vydio) بحماية خصوصية المستخدمين. نقوم بمعالجة روابط الفيديو فقط للتحقق من صحتها، وفحص صلاحيات المنصات، وعرض البيانات الوصفية المصرح بها.\n\n## 2. البيانات التي نجمعها\n- **الروابط المرسلة**: يتم تسجيل الروابط الموحدة وحالة الطلب لأغراض الحماية من إساءة الاستخدام والإحصاءات العامة.\n- **عناوين IP المشفرة**: نقوم بتخزين تجزئة أحادية الاتجاه لعناوين IP بدلاً من تخزينها بشكل مباشر لتطبيق حدود الطلبات.\n- **عدم تخزين الوسائط**: لا تقوم فيدو بتخزين ملفات الفيديو أو الصوت بشكل دائم على خوادمها.\n\n## 3. ملفات تعريف الارتباط والإعلانات\nتُستخدم ملفات تعريف الارتباط الأساسية للحماية (CSRF) وجلسات الإدارة فقط. الإعلانات معطلة افتراضياً ولا تُفعّل إلا وفق سياسات الناشرين المعتمدة.\n\n## 4. التواصل\nللاستفسارات المتعلقة بالخصوصية، يرجى التواصل معنا عبر صفحة اتصل بنا.",
+            ],
+            [
+                'slug' => 'terms-of-service',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => false,
+                'title_en' => 'Terms of Service',
+                'title_ar' => 'شروط الاستخدام',
+                'meta_title_en' => 'Terms of Service — Vydio',
+                'meta_title_ar' => 'شروط الاستخدام — فيدو (Vydio)',
+                'meta_description_en' => 'Read the terms and conditions governing the lawful use of the Vydio video tools platform.',
+                'meta_description_ar' => 'اطلع على الشروط والأحكام التي تنظم الاستخدام القانوني لمنصة فيدو لأدوات الفيديو.',
+                'content_en' => "## 1. Acceptance of Terms\nBy accessing or using Vydio, you agree to comply with these Terms of Service and all applicable local, national, and international laws.\n\n## 2. Authorized Use Only\nVydio provides URL validation, compliance checks, and authorized metadata inspection. You may only initiate media downloads where a platform provider explicitly permits downloading and you hold authorization from the copyright owner or applicable law.\n\n## 3. Prohibited Conduct\n- Attempting to bypass DRM, paywalls, login screens, or platform security mechanisms.\n- Submitting internal network addresses, private IPs, or automated abusive traffic.\n- Infringing third-party intellectual property rights.\n\n## 4. Service Availability\nWe may enable, disable, or restrict individual platform integrations at any time to maintain legal and technical compliance.",
+                'content_ar' => "## 1. قبول الشروط\nباستخدامك لمنصة فيدو، فإنك توافق على الالتزام بشروط الاستخدام هذه وجميع القوانين المعمول بها.\n\n## 2. الاستخدام المصرح به فقط\nتوفر فيدو أدوات للتحقق من الروابط وفحص التوافق والبيانات الوصفية المصرح بها. لا يجوز تنزيل أي وسائط إلا عندما تسمح المنصة بذلك صراحة وبإذن من مالك الحقوق أو القانون.\n\n## 3. السلوك المحظور\n- محاولة تجاوز أنظمة حماية المحتوى (DRM) أو جدران الدفع أو قيود تسجيل الدخول.\n- إرسال روابط شبكات داخلية أو عناوين IP خاصة أو طلبات آلية مسيئة.\n- انتهاك حقوق الملكية الفكرية للغير.\n\n## 4. توفر الخدمة\nنحتفظ بالحق في تفعيل أو تعطيل أي مزود خدمة في أي وقت لضمان الامتثال القانوني والتقني.",
+            ],
+            [
+                'slug' => 'copyright-policy',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => false,
+                'title_en' => 'Copyright Policy',
+                'title_ar' => 'سياسة حقوق النشر',
+                'meta_title_en' => 'Copyright Policy — Vydio',
+                'meta_title_ar' => 'سياسة حقوق النشر — فيدو (Vydio)',
+                'meta_description_en' => 'Vydio respects intellectual property rights and prohibits unauthorized downloading of copyrighted video content.',
+                'meta_description_ar' => 'تحترم منصة فيدو حقوق الملكية الفكرية وتمنع التنزيل غير المصرح به للمحتوى المحمي بحقوق النشر.',
+                'content_en' => "## Respect for Intellectual Property\nVydio is designed from the ground up to respect content creators, publishers, and platform Terms of Service.\n\n- We never circumvent DRM, access controls, or authentication barriers.\n- Publicly viewable videos are not assumed to be downloadable.\n- YouTube downloads remain disabled unless an authorized download mechanism is available.\n- Rights holders can submit formal removal notices at any time through our DMCA page.",
+                'content_ar' => "## احترام الملكية الفكرية\nصُممت منصة فيدو منذ البداية لاحترام صناع المحتوى والناشرين وشروط خدمة المنصات.\n\n- لا نتجاوز أبداً أنظمة إدارة الحقوق الرقمية (DRM) أو ضوابط الوصول أو تسجيل الدخول.\n- لا نفترض أن الفيديوهات المتاحة للعرض العام قابلة للتنزيل تلقائياً.\n- يبقى تنزيل فيديوهات يوتيوب معطلاً ما لم تتوفر آلية تنزيل رسمية ومصرح بها.\n- يمكن لأصحاب الحقوق تقديم طلبات إزالة رسمية في أي وقت عبر صفحة DMCA.",
+            ],
+            [
+                'slug' => 'dmca',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => false,
+                'title_en' => 'DMCA & Copyright Removal Requests',
+                'title_ar' => 'طلبات إزالة المحتوى وحقوق النشر (DMCA)',
+                'meta_title_en' => 'DMCA & Copyright Removal Requests — Vydio',
+                'meta_title_ar' => 'طلبات إزالة حقوق النشر DMCA — فيدو',
+                'meta_description_en' => 'Submit a formal DMCA or copyright removal notice to Vydio compliance administrators.',
+                'meta_description_ar' => 'قدم إشعاراً رسمياً لحقوق النشر أو طلب إزالة DMCA إلى فريق الامتثال في منصة فيدو.',
+                'content_en' => "## Filing a Copyright Notice\nVydio does not host or permanently store third-party video files. However, if you believe a URL, cached metadata entry, or reference on Vydio infringes your copyright, please submit the form below with complete and accurate details.\n\nOur compliance team reviews every notice promptly and logs a tracking reference number for follow-up.",
+                'content_ar' => "## تقديم إشعار حقوق النشر\nلا تستضيف منصة فيدو ولا تخزن ملفات فيديو تابعة لجهات خارجية بشكل دائم. ومع ذلك، إذا كنت تعتقد أن رابطاً أو بيانات وصفية تنتهك حقوق النشر الخاصة بك، يرجى تعبئة النموذج أدناه بدقة.\n\nيقوم فريق الامتثال بمراجعة جميع البلاغات بسرعة مع إصدار رقم مرجعي للمتابعة.",
+            ],
+            [
+                'slug' => 'contact-us',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => false,
+                'title_en' => 'Contact Us',
+                'title_ar' => 'اتصل بنا',
+                'meta_title_en' => 'Contact Us — Vydio',
+                'meta_title_ar' => 'اتصل بنا — فيدو (Vydio)',
+                'meta_description_en' => 'Reach out to the Vydio team for technical support, compliance inquiries, or authorized provider partnerships.',
+                'meta_description_ar' => 'تواصل مع فريق فيدو للدعم الفني أو استفسارات الامتثال أو الشراكات الرسمية.',
+                'content_en' => "## Get in Touch\nHave a question about Vydio, provider integrations, or compliance standards? Use the form below to send a message directly to our team.",
+                'content_ar' => "## تواصل معنا\nهل لديك استفسار حول منصة فيدو أو تكامل المزودين أو معايير الامتثال؟ استخدم النموذج أدناه لإرسال رسالة مباشرة إلى فريقنا.",
+            ],
+            [
+                'slug' => 'about-us',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => true,
+                'title_en' => 'About Vydio',
+                'title_ar' => 'عن منصة فيدو',
+                'meta_title_en' => 'About Vydio — Compliant Video Tools Platform',
+                'meta_title_ar' => 'عن فيدو — منصة أدوات الفيديو المتوافقة مع السياسات',
+                'meta_description_en' => 'Discover Vydio’s mission to provide fast, secure, and policy-compliant video URL inspection and authorized media tools.',
+                'meta_description_ar' => 'تعرف على رسالة فيدو في تقديم أدوات فحص روابط الفيديو والوسائط المصرح بها بأمان وسرعة.',
+                'content_en' => "## Built for Speed, Security & Compliance\nVydio is a modern web platform engineered to inspect video links, verify platform domain authenticity, surface authorized metadata, and clearly communicate content permissions across major video platforms.\n\n## Modular Provider Architecture\nEach supported platform runs inside an isolated provider module with strict domain allowlists, SSRF protection, and independent administrative controls.",
+                'content_ar' => "## صُممت للسرعة والأمان والامتثال\nفيدو هي منصة ويب حديثة مصممة لفحص روابط الفيديو، والتحقق من موثوقية النطاقات، وعرض البيانات الوصفية المصرح بها، وتوضيح صلاحيات المحتوى عبر منصات الفيديو الكبرى.\n\n## معمارية مزودين معيارية\nتعمل كل منصة مدعومة ضمن وحدة مستقلة بقوائم نطاقات مسموحة صارمة، وحماية SSRF، وتحكم إداري مستقل.",
+            ],
+            [
+                'slug' => 'acceptable-use-policy',
+                'page_type' => 'legal',
+                'is_published' => true,
+                'allow_ads' => false,
+                'title_en' => 'Acceptable Use Policy',
+                'title_ar' => 'سياسة الاستخدام المقبول',
+                'meta_title_en' => 'Acceptable Use Policy — Vydio',
+                'meta_title_ar' => 'سياسة الاستخدام المقبول — فيدو',
+                'meta_description_en' => 'Review permitted and prohibited uses of Vydio’s video URL inspection tools and APIs.',
+                'meta_description_ar' => 'راجع الاستخدامات المسموح بها والمحظورة لأدوات فحص روابط الفيديو في منصة فيدو.',
+                'content_en' => "## Permitted Uses\n- Validating video URLs for publishing, QA, and editorial workflows.\n- Inspecting authorized public metadata (such as official oEmbed details).\n- Checking whether a video platform permits authorized downloads.\n\n## Prohibited Uses\n- Automated scraping, credential stuffing, or rate-limit evasion.\n- Probing internal networks, localhost endpoints, or private IP ranges.\n- Downloading copyrighted material without explicit permission from the rights holder.",
+                'content_ar' => "## الاستخدامات المسموح بها\n- التحقق من صحة روابط الفيديو لأغراض النشر والتحرير وضمان الجودة.\n- فحص البيانات الوصفية العامة المصرح بها (مثل بيانات oEmbed الرسمية).\n- التحقق من سياسات وصلاحيات التنزيل لكل منصة.\n\n## الاستخدامات المحظورة\n- الكشط الآلي أو محاولة تجاوز حدود الطلبات.\n- فحص الشبكات الداخلية أو عناوين localhost أو عناوين IP الخاصة.\n- تنزيل مواد محمية بحقوق النشر دون إذن صريح من صاحب الحقوق.",
+            ],
+            [
+                'slug' => 'youtube-video-tool',
+                'page_type' => 'landing',
+                'is_published' => true,
+                'allow_ads' => true,
+                'title_en' => 'YouTube Video URL Inspector & Metadata Tool',
+                'title_ar' => 'أداة فحص روابط فيديوهات يوتيوب والبيانات الوصفية',
+                'meta_title_en' => 'YouTube Video URL Inspector & Compliance Checker — Vydio',
+                'meta_title_ar' => 'فحص روابط يوتيوب والبيانات الوصفية — فيدو (Vydio)',
+                'meta_description_en' => 'Validate YouTube watch, Shorts, and youtu.be links, retrieve official oEmbed metadata, and check YouTube download compliance rules.',
+                'meta_description_ar' => 'تحقق من روابط يوتيوب وShorts وyoutu.be واستعرض بيانات oEmbed الرسمية وسياسات التنزيل المتوافقة.',
+                'content_en' => "## Inspect YouTube Links Safely\nPaste any standard `youtube.com/watch?v=...`, `youtube.com/shorts/...`, or `youtu.be/...` link into Vydio to validate the video identifier, normalize the canonical URL, and inspect official oEmbed metadata (title, channel author, and thumbnail preview).\n\n## Why YouTube Downloads Are Disabled\nYouTube’s Terms of Service prohibit unauthorized third-party downloading of hosted videos. Vydio strictly enforces this rule and keeps YouTube downloads disabled unless an official, content-owner-authorized download mechanism is configured.",
+                'content_ar' => "## افحص روابط يوتيوب بأمان\nالصق أي رابط من روابط `youtube.com/watch?v=...` أو `youtube.com/shorts/...` أو `youtu.be/...` في منصة فيدو للتحقق من معرف الفيديو وتوحيد الرابط واستعراض بيانات oEmbed الرسمية (العنوان، القناة، والصورة المصغرة).\n\n## لماذا تنزيل يوتيوب معطل؟\nتمنع شروط خدمة يوتيوب تنزيل الفيديوهات عبر أطراف ثالثة بدون تفويض رسمي. تلتزم فيدو بهذه القواعد وتُبقي التنزيل معطلاً ما لم تتوفر آلية رسمية ومصرح بها من صاحب المحتوى.",
+            ],
+            [
+                'slug' => 'instagram-video-tool',
+                'page_type' => 'landing',
+                'is_published' => true,
+                'allow_ads' => true,
+                'title_en' => 'Instagram Reel & Post URL Inspector',
+                'title_ar' => 'أداة فحص روابط ريلز ومنشورات إنستغرام',
+                'meta_title_en' => 'Instagram Reel & Video URL Inspector — Vydio',
+                'meta_title_ar' => 'فحص روابط ريلز وفيديو إنستغرام — فيدو (Vydio)',
+                'meta_description_en' => 'Validate Instagram Post and Reel URLs and review Meta Graph API authorization requirements for compliant media workflows.',
+                'meta_description_ar' => 'تحقق من روابط منشورات وريلز إنستغرام وتعرف على متطلبات تفويض Meta Graph API للعمل بشكل قانوني.',
+                'content_en' => "## Compliant Instagram URL Validation\nVydio validates `instagram.com/p/...` and `instagram.com/reel/...` URLs against strict domain allowlists and extracts normalized shortcodes without scraping private accounts or bypassing login screens.\n\n## Official Graph API Authorization\nAccess to Instagram media assets requires an official Meta Graph API integration and explicit permission from the content owner.",
+                'content_ar' => "## تحقق متوافق مع السياسات لروابط إنستغرام\nتتحقق فيدو من روابط `instagram.com/p/...` و `instagram.com/reel/...` وفق قوائم نطاقات موثوقة دون كشط الحسابات الخاصة أو تجاوز تسجيل الدخول.\n\n## تفويض Meta Graph API الرسمي\nيتطلب الوصول لملفات الوسائط في إنستغرام تكاملاً رسمياً عبر Meta Graph API وإذناً صريحاً من مالك المحتوى.",
+            ],
+            [
+                'slug' => 'facebook-video-tool',
+                'page_type' => 'landing',
+                'is_published' => true,
+                'allow_ads' => true,
+                'title_en' => 'Facebook Video & Watch URL Inspector',
+                'title_ar' => 'أداة فحص روابط فيديوهات فيسبوك وWatch',
+                'meta_title_en' => 'Facebook Video & fb.watch URL Inspector — Vydio',
+                'meta_title_ar' => 'فحص روابط فيديوهات فيسبوك — فيدو (Vydio)',
+                'meta_description_en' => 'Validate Facebook Watch, Reel, and fb.watch URLs and check provider authorization capabilities with Vydio.',
+                'meta_description_ar' => 'تحقق من روابط Facebook Watch وReels وfb.watch واطلع على صلاحيات المزود عبر منصة فيدو.',
+                'content_en' => "## Facebook Link Verification\nVydio supports validating `facebook.com/watch`, `facebook.com/reel`, `facebook.com/.../videos/...`, and `fb.watch` URLs with SSRF protection and strict domain checks.\n\n## Respecting Privacy & Rights Holders\nFacebook videos may have audience restrictions or copyright protections. Vydio only enables media downloads when authorized via Meta’s official APIs and permitted by the content owner.",
+                'content_ar' => "## التحقق من روابط فيسبوك\nتدعم فيدو التحقق من روابط `facebook.com/watch` و `facebook.com/reel` و `fb.watch` مع حماية SSRF وفحص صارم للنطاقات.\n\n## احترام الخصوصية وأصحاب الحقوق\nقد تخضع فيديوهات فيسبوك لإعدادات خصوصية أو حقوق نشر. لا تفعّل فيدو التنزيل إلا عبر واجهات Meta الرسمية وبإذن مالك المحتوى.",
+            ],
+        ];
+
+        foreach ($pages as $data) {
+            Page::query()->updateOrCreate(
+                ['slug' => $data['slug']],
+                $data
+            );
+        }
+    }
+}
