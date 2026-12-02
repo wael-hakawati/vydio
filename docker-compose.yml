@@ -1,0 +1,102 @@
+name: vydio
+
+services:
+  app:
+    image: vydio-app:local
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: vydio_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "127.0.0.1:${VYDIO_VITE_PORT:-5188}:5173"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - vydio_network
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: vydio_nginx
+    restart: unless-stopped
+    ports:
+      - "${VYDIO_HTTP_PORT:-8088}:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - vydio_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: vydio_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-vydio}
+      MYSQL_USER: ${DB_USERNAME:-vydio_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-vydio_secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-vydio_root_secret}
+    ports:
+      - "127.0.0.1:${VYDIO_DB_PORT:-3318}:3306"
+    volumes:
+      - vydio_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-vydio_root_secret}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - vydio_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: vydio_redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VYDIO_REDIS_PORT:-6388}:6379"
+    volumes:
+      - vydio_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - vydio_network
+
+  queue:
+    image: vydio-app:local
+    container_name: vydio_queue
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: php artisan queue:work --sleep=3 --tries=2 --timeout=45
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      app:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - vydio_network
+
+networks:
+  vydio_network:
+    name: vydio_network
+    driver: bridge
+
+volumes:
+  vydio_mysql_data:
+    name: vydio_mysql_data
+  vydio_redis_data:
+    name: vydio_redis_data
